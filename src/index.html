@@ -6,8 +6,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
   <link rel="stylesheet" href="css/common.css">
   <link rel="stylesheet" href="css/startpage.css">
+  <script src="script/common.js"></script>
   <title>mtkhash - website</title>
 </head>
 <body>
@@ -15,26 +17,32 @@
     <div class="logo">
       <p class="logotext">mtkhash</p>
     </div>
-    <div class="header_container">
+    <div class="header-container">
       <nav>
-        <ul class="navlist">
+        <ul class="navlist display-none">
           <li class="navitem"><a href="#about">About</a></li>
           <li class="navitem"><a href="#works">Works</a></li>
           <li class="navitem"><a href="#services">Services</a></li>
           <li class="navitem"><a href="#documents">Documents</a></li>
         </ul>  
       </nav>
+      <span class="material-symbols-outlined displaytype2 menu">menu</span>
+      <span class="material-symbols-outlined displaytype2 close display-none">close</span>
     </div>
   </header>
   <main>
     <div class="firstview">
       <div class="titletextarea">
-        <h1 class="maintext">Mitsuki Takahashi<br />Portfolio</h1>
-        <p class="subtext">Software Engineer</p>    
+        <div class="titletextbox">
+          <h1 class="maintext">Mitsuki Takahashi</h1>
+        </div>
+        <div class="titletextbox">
+          <p class="subtext">Software Engineer</p>    
+        </div>
       </div>
     </div>
     <h2>Contents</h2>
-    <div class="contents_area">
+    <div class="contents-area">
       <section id="about">
       <h3>About</h3>
       <div>
@@ -78,14 +86,14 @@
   </div>
   </main>
   <footer>
-    <div class="footer_container">
-      <section class="footer_section">
+    <div class="footer-container">
+      <section class="footer-section">
         <div>
           <p >XXXXXXXXXXXXXXX</p>
         </div>    
       </section>
     </div>
-    <p><small>&copy;<span class="copyright_year">2023 - </span>mtkhash</small></p>
+    <p><small>&copy;<span class="copyright-year">2023 - </span>mtkhash</small></p>
   </footer>
 </body>
 </html>
