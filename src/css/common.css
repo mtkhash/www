@@ -22,11 +22,6 @@ header {
   position: sticky;
   top: 0px;
 }
-.header-container {
-  display:flex;
-  justify-content: end;
-  flex: 1;
-}
 .logo {
   top: 0px;
   flex: 2;
@@ -39,10 +34,19 @@ header {
   margin: 12px 0 8px;
   color: rgb(220, 212, 206);
 }
+.hamburger-menu {
+  display: flex;
+  justify-content: end;
+  flex: 1;
+}
+
 .material-symbols-outlined {
   margin: 8px;
   padding: 4px;
   color: rgb(220, 212, 206);
+}
+.navigation-menu {
+  display:flex;
 }
 .navlist {
   margin: 0;
@@ -97,6 +101,10 @@ header {
     margin: 16px 8px;
     padding: 12px 0;
   }
+
+  .hamburger-menu {
+    display: none;
+  }
 }
 
 footer {
@@ -113,19 +121,8 @@ footer small{
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  color:brown
 }
 .footer-container p{ 
   font-size: 0.8rem;
 }
 
-@media screen and (min-width: 40rem) {  
-  .displaytype2 {
-    display: none;
-  }
-}
-@media screen and (max-width: calc(40rem - 1px)) {
-  .displaytype1 {
-    display: none;
-  }
-}
