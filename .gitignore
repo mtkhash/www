@@ -37,3 +37,8 @@ Temporary Items
 
 # Built Visual Studio Code Extensions
 *.vsix
+
+# Astro
+node_modules/
+dist/
+.astro/

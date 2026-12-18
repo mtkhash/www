@@ -1,0 +1,26 @@
+{
+  "name": "www",
+  "version": "1.0.0",
+  "description": "my-website",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mtkhash/www.git"
+  },
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/mtkhash/www/issues"
+  },
+  "homepage": "https://github.com/mtkhash/www#readme",
+  "dependencies": {
+    "astro": "^7.5.2"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  }
+}
