@@ -42,11 +42,13 @@ const links = [{ label: "GitHub", href: "https://github.com/mtkhash" }];
       </ul>
     </section>
   </main>
+  <footer><small>© mtkhash</small></footer>
 </Base>
 
 <style>
   header,
-  main {
+  main,
+  footer {
     max-width: 40rem;
     margin: 0 auto;
     padding: 0 1.25rem;
@@ -63,6 +65,11 @@ const links = [{ label: "GitHub", href: "https://github.com/mtkhash" }];
   }
   .role {
     margin: 0;
+    color: var(--muted);
+  }
+  footer {
+    padding-top: 2rem;
+    padding-bottom: 3rem;
     color: var(--muted);
   }
   section {
