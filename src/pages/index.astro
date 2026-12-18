@@ -1,103 +1,287 @@
 ---
 import Base from "../layouts/Base.astro";
 
-// 中身は旧サイト（old/index.html）から移した。経歴・スキルは書き直す前提の仮の値
-const career = ["基幹システム保守・運用：3年", "Webエンジニア：3年"];
+const career = [{ role: "Web エンジニア", years: "4 年" }];
 const skills = ["JavaScript", "C#", "Git", "GitHub"];
-const links = [{ label: "GitHub", href: "https://github.com/mtkhash" }];
+const links = [
+  {
+    label: "GitHub",
+    href: "https://github.com/mtkhash",
+    // GitHub のマーク（16×16）
+    icon: "M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z",
+  },
+];
 ---
 
-<Base title="Mitsuki Takahashi" description="Software Engineer">
-  <header>
-    <p class="name">Mitsuki Takahashi</p>
-    <p class="role">Software Engineer</p>
-  </header>
-  <main>
-    <section>
-      <h2>経歴</h2>
-      <ul>{career.map((c) => <li>{c}</li>)}</ul>
-    </section>
-    <section>
-      <h2>スキル</h2>
-      <ul class="tags">{skills.map((s) => <li>{s}</li>)}</ul>
-    </section>
-    <section>
-      <h2>リンク</h2>
-      <ul>
-        {
-          links.map((l) => (
-            <li>
-              <a href={l.href} rel="me">
-                <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-                  <path
-                    fill="currentColor"
-                    d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"
-                  />
-                </svg>
-                {l.label}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </section>
-  </main>
-  <footer><small>© mtkhash</small></footer>
+<Base title="Mitsuki Takahashi" description="Mitsuki Takahashi — Software Engineer">
+  <div class="page">
+    <header class="hero">
+      <div class="mark" aria-hidden="true">m</div>
+      <div class="hero-text">
+        <h1>Mitsuki Takahashi</h1>
+        <p class="role">Software Engineer</p>
+      </div>
+      <button class="theme" type="button" aria-label="ライトとダークを切り替える">
+        <svg class="sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+          </g>
+        </svg>
+        <svg class="moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"></path>
+        </svg>
+      </button>
+    </header>
+
+    <main class="grid">
+      <section class="card">
+        <h2>経歴</h2>
+        <ul class="career">
+          {
+            career.map((c) => (
+              <li>
+                <span class="career-role">{c.role}</span>
+                <span class="career-years">{c.years}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>スキル</h2>
+        <ul class="tags">{skills.map((s) => <li>{s}</li>)}</ul>
+      </section>
+
+      <section class="card wide">
+        <h2>リンク</h2>
+        <ul class="links">
+          {
+            links.map((l) => (
+              <li>
+                <a href={l.href} rel="me">
+                  <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true">
+                    <path fill="currentColor" d={l.icon} />
+                  </svg>
+                  <span class="link-text">
+                    <span class="link-label">{l.label}</span>
+                    <span class="link-url">{new URL(l.href).host + new URL(l.href).pathname}</span>
+                  </span>
+                  <svg class="arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+                    <path fill="none" stroke="currentColor" stroke-width="1.5" d="M5 11 11 5M6 5h5v5" />
+                  </svg>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+    </main>
+
+    <footer><small>© mtkhash</small></footer>
+  </div>
 </Base>
 
+<script>
+  // ライトとダークの切り替え。選んだ方を localStorage に覚える（Base.astro の inline script が読む）
+  const root = document.documentElement;
+  const isDark = () =>
+    root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  document.querySelector(".theme")?.addEventListener("click", () => {
+    const next = isDark() ? "light" : "dark";
+    root.dataset.theme = next;
+    try {
+      localStorage.setItem("theme", next);
+    } catch {}
+  });
+</script>
+
 <style>
-  header,
-  main,
-  footer {
-    max-width: 40rem;
+  .page {
+    max-width: 46rem;
     margin: 0 auto;
     padding: 0 1.25rem;
   }
-  header {
-    padding-top: 4rem;
-    padding-bottom: 2rem;
-    border-bottom: 1px solid var(--line);
+
+  /* 上部: 名前と肩書き */
+  .hero {
+    display: flex;
+    gap: 1.25rem;
+    align-items: center;
+    padding: clamp(3rem, 10vw, 6rem) 0 2.5rem;
   }
-  .name {
-    margin: 0;
+  .hero-text {
+    flex: 1;
+  }
+  .mark {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 4rem;
+    height: 4rem;
+    border-radius: 18px;
+    background: linear-gradient(135deg, var(--accent), #7c5cf0);
+    color: #fff;
     font-size: 2rem;
     font-weight: 700;
+    line-height: 1;
+    box-shadow: 0 8px 24px -8px color-mix(in srgb, var(--accent) 60%, transparent);
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(1.8rem, 5vw, 2.4rem);
+    font-weight: 750;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
   }
   .role {
-    margin: 0;
+    margin: 0.25rem 0 0;
     color: var(--muted);
+    font-size: 1.05rem;
   }
-  footer {
-    padding-top: 2rem;
-    padding-bottom: 3rem;
+
+  .theme {
+    display: grid;
+    flex: none;
+    place-items: center;
+    align-self: flex-start;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
     color: var(--muted);
+    cursor: pointer;
   }
-  section {
-    padding: 1.5rem 0;
+  .theme:hover {
+    color: var(--fg);
+  }
+  /* ライトの時は月（押すとダーク）、ダークの時は太陽を出す */
+  .sun {
+    display: none;
+  }
+  :global(:root[data-theme="dark"]) .sun {
+    display: block;
+  }
+  :global(:root[data-theme="dark"]) .moon {
+    display: none;
+  }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme="light"])) .sun {
+      display: block;
+    }
+    :global(:root:not([data-theme="light"])) .moon {
+      display: none;
+    }
+  }
+
+  /* カード */
+  .grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  }
+  .card {
+    padding: 1.4rem 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  .wide {
+    grid-column: 1 / -1;
   }
   h2 {
-    margin: 0 0 0.5rem;
-    font-size: 1.1rem;
+    margin: 0 0 0.9rem;
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
   }
   ul {
     margin: 0;
-    padding-left: 1.2rem;
+    padding: 0;
+    list-style: none;
   }
+
+  .career li {
+    display: flex;
+    gap: 1rem;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+  .career-role {
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+  .career-years {
+    padding: 0.1rem 0.6rem;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 0.9rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
   .tags {
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
-    padding: 0;
-    list-style: none;
   }
   .tags li {
-    padding: 0.1rem 0.7rem;
+    padding: 0.2rem 0.75rem;
     border: 1px solid var(--line);
     border-radius: 999px;
+    font-size: 0.95rem;
   }
-  a {
-    display: inline-flex;
-    gap: 0.4rem;
+
+  .links {
+    display: grid;
+    gap: 0.6rem;
+  }
+  .links a {
+    display: flex;
+    gap: 0.9rem;
     align-items: center;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    color: var(--fg);
+    text-decoration: none;
+    transition:
+      border-color 0.15s,
+      background-color 0.15s;
+  }
+  .links a:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .link-text {
+    display: grid;
+    flex: 1;
+    line-height: 1.35;
+  }
+  .link-label {
+    font-weight: 600;
+  }
+  .link-url {
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+  .arrow {
+    color: var(--muted);
+  }
+
+  footer {
+    padding: 3rem 0;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .links a {
+      transition: none;
+    }
   }
 </style>
