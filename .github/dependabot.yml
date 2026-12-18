@@ -1,0 +1,35 @@
+# Dependabot のバージョン更新（脆弱性の有無に関係なく、新しいバージョンが出たら更新 PR を作る）
+# poc-sandbox と同じく「毎週月曜 9 時（日本時間）」「公開から 7 日待つ」「メジャー以外は 1 つの PR にまとめる」
+# 更新 PR には deploy の build が走り、Ruleset の必須チェックになる
+version: 2
+
+updates:
+  # ワークフロー（.github/workflows/）で使っている Actions
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: Asia/Tokyo
+    # 公開直後に乗っ取られた版を、見つかって取り下げられる前に取り込まないため
+    # ※セキュリティアップデート（脆弱性の修正 PR）には適用されない
+    cooldown:
+      default-days: 7
+    groups:
+      actions-minor:
+        update-types: [minor, patch]
+
+  # Astro と Inter のフォント
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: Asia/Tokyo
+    cooldown:
+      default-days: 7
+    groups:
+      npm-minor:
+        update-types: [minor, patch]
